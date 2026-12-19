@@ -1,51 +1,27 @@
-# ascii sharks
+# dotmatrix-mobius
 
-```
-                            ;'
-                             %%'
-                              .t;.               .oooo
-                               S;:S%              %8S8.
-                                ;:tt%t '..        XX%%S
-t'                            ''XSSS8SSX%XX8#.    %XSX%
- :;'               ;.''X8%8XX%%S%%S%SStt%tSX8S#X8't%ttt.
-  ::%'       ''8XXXSSt%Stttttt%8@%%@%8@8%Sttt%%%%SSSSS%tt.
-  'SXXtt%t%%%S%:;StS%ttSS%tSXSt88@@%8%@8%tStS%%X%SS%%S%;;t
- .@##88#@...'@@@@#@8@88X88#XXXSX8SX88SX8%SS%S%%S88St%t%%%.
-  %;%t             :.    '.'##@###@X#888XX##8@@@#.X%XS%.
- .%t                            ;%%%#@@##@@@.     SXS%%
- t.                            .%;%%%.            %%XXS
-                              '%t:t              .SXSS'
-                             '::.                ooooo
-                            .S'
-                            .
-```
+A Canvas animation of a Möbius strip rendered as a grayscale grid of square dots. A diagonal highlight sweeps from the lower left to the upper right, occasional letters appear within the grid, and faint points fade in and out near the outline.
 
-Fish and sharks drawn as ASCII on a canvas. Zero dependencies.
+## Run locally
 
 ```sh
-npm install && npm run dev
+npm ci
+npm run dev
 ```
 
-```ts
-import { OceanEngine } from "./src";
+Run `npm run typecheck` to check the TypeScript and `npm run build` to produce the static site in `dist/`.
 
-const engine = new OceanEngine(canvas, [{ kind: "hammerhead", size: 1 }]);
+## Tune the animation
 
-// Options: fish count (0 = sharks only), "dark" | "light" theme, a drawing stage
-// ("spine" | "silhouette" | "shaded" | "full"), pointer on/off, a single still frame,
-// and contain: true to keep every shark wholly inside the canvas.
-new OceanEngine(canvas, undefined, { theme: "light", fish: 0, pointer: false, still: true });
-```
+Edit the constants at the top of [src/mobius.ts](src/mobius.ts).
 
-Routes:
+- `DOT_SIZE` controls the square size. The point centers and spacing stay fixed.
+- `SWEEP_SECONDS` controls how long the diagonal sweep takes.
+- `EDGE_SPARKS` controls the number of fading points around the outline.
+- `EDGE_PEAK_OPACITY` controls how visible those points can get.
+- `EDGE_REACH` controls how far those points can appear from the outline, in grid steps.
+- `EDGE_MIN_Y` and `EDGE_MAX_Y` set the vertical bounds of the edge points in the 1024-unit reference coordinate system.
 
-```
-/            the demo
-/light       the chat hero scene, on paper
-/dark        the chat hero scene, on black
-/blueprints  ten frames on one grid, from Conway's Life to the sharks
-```
+## License
 
-`?sharks=whale,hammerhead,mako,nurse` picks the cast on any shark page, `?all` puts every species in, and `?still=1` draws one settled frame.
-
-MIT
+MIT. Originally based on [ascii-sharks](https://github.com/stackedlol/ascii-sharks). The original copyright notice is in [LICENSE](LICENSE).
